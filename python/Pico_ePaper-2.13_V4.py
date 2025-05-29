@@ -1,5 +1,5 @@
 # *****************************************************************************
-# * | File        :   Pico_ePaper-2.13_V3.py
+# * | File        :   Pico_ePaper-2.13_V4.py
 # * | Author      :   Waveshare team
 # * | Function    :   Electronic paper driver
 # * | Info        :

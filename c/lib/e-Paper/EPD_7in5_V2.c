@@ -349,13 +349,13 @@ void EPD_7IN5_V2_Display_Part(UBYTE *blackimage,UDOUBLE x_start, UDOUBLE y_start
 	EPD_SendData (x_start%256);   //x-start    
 
 	EPD_SendData (x_end/256);		
-	EPD_SendData (x_end%256-1);  //x-end	
+	EPD_SendData ((x_end-1)%256);  //x-end	
 
 	EPD_SendData (y_start/256);  //
 	EPD_SendData (y_start%256);   //y-start    
 
 	EPD_SendData (y_end/256);		
-	EPD_SendData (y_end%256-1);  //y-end
+	EPD_SendData ((y_end-1)%256);  //y-end
 	EPD_SendData (0x01);
     
     EPD_SendCommand(0x13);

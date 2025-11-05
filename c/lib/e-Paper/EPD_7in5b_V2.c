@@ -323,13 +323,13 @@ void EPD_7IN5B_V2_Display_Partial(const UBYTE *Image, UWORD Xstart, UWORD Ystart
 	EPD_7IN5B_V2_SendData(Xstart%256);   //x-start    
 
 	EPD_7IN5B_V2_SendData(Xend/256);		
-	EPD_7IN5B_V2_SendData(Xend%256-1);  //x-end	
+	EPD_7IN5B_V2_SendData((Xend-1)%256);  //x-end	
 
 	EPD_7IN5B_V2_SendData(Ystart/256);  //
 	EPD_7IN5B_V2_SendData(Ystart%256);   //y-start    
 
 	EPD_7IN5B_V2_SendData(Yend/256);		
-	EPD_7IN5B_V2_SendData(Yend%256-1);  //y-end
+	EPD_7IN5B_V2_SendData((Yend-1)%256);  //y-end
 	EPD_7IN5B_V2_SendData(0x01);		
 
     EPD_7IN5B_V2_SendCommand(0x10);   //Write Black and White image to RAM

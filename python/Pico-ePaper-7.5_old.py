@@ -92,7 +92,7 @@ class EPD_7in5(framebuf.FrameBuffer):
         self.digital_write(self.cs_pin, 0)
         self.spi_writebyte([data])
         self.digital_write(self.cs_pin, 1)
-        
+
     def send_data1(self, buf):
         self.digital_write(self.dc_pin, 1)
         self.digital_write(self.cs_pin, 0)
@@ -154,59 +154,25 @@ class EPD_7in5(framebuf.FrameBuffer):
         return 0;
 
     def Clear(self):
-        
-        high = self.height
-        if( self.width % 8 == 0) :
-            wide =  self.width // 8
-        else :
-            wide =  self.width // 8 + 1
-        
-        self.send_command(0x10)
-        for i in range(0, wide):
-            self.send_data1([0xff] * high)
-                
-        self.send_command(0x13) 
-        for i in range(0, wide):
-            self.send_data1([0x00] * high)
-                
-        self.TurnOnDisplay()
-        
-    def ClearBlack(self):
-        
-        high = self.height
-        if( self.width % 8 == 0) :
-            wide =  self.width // 8
-        else :
-            wide =  self.width // 8 + 1
-        
-        self.send_command(0x10)
-        for i in range(0, wide):
-            self.send_data1([0x00] * high)
-                
-        self.send_command(0x13) 
-        for i in range(0, wide):
-            self.send_data1([0xff] * high)
-                
-        self.TurnOnDisplay()
-        
-    def display(self,blackimage):
-        
-        high = self.height
-        if( self.width % 8 == 0) :
-            wide =  self.width // 8
-        else :
-            wide =  self.width // 8 + 1
-        
-        self.send_command(0x10) 
-        for i in range(0, wide):
-            self.send_data1(blackimage[(i * high) : ((i+1) * high)])
-                
-        self.send_command(0x13) 
-        for i in range(0, wide):
-            self.send_data1(blackimage[(i * high) : ((i+1) * high)])
-                
+        self.send_command(0x13)
+        for i in range(self.width // 8):
+            self.send_data1([0x00] * self.height)
+
         self.TurnOnDisplay()
 
+    def ClearBlack(self):
+        self.send_command(0x13)
+        for i in range(self.width // 8):
+            self.send_data1([0xff] * self.height)
+
+        self.TurnOnDisplay()
+
+    def display(self, image):
+        self.send_command(0x13)
+        for i in range(self.width // 8):
+            self.send_data1(image[i * self.height : (i + 1) * self.height])
+
+        self.TurnOnDisplay()
 
     def sleep(self):
         self.send_command(0x02) # power off
